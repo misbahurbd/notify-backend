@@ -13,8 +13,7 @@ export class PrismaModule {
       providers: [
         {
           provide: PrismaService,
-          useFactory: (configService: ConfigService<EnvVariables>) =>
-            new PrismaService(configService),
+          useFactory: (configService: ConfigService<EnvVariables>) => new PrismaService(configService),
           inject: [ConfigService],
         },
       ],
@@ -33,9 +32,7 @@ export class PrismaModule {
         {
           provide: PrismaService,
           useFactory:
-            options?.useFactory ||
-            ((configService: ConfigService<EnvVariables>) =>
-              new PrismaService(configService)),
+            options?.useFactory || ((configService: ConfigService<EnvVariables>) => new PrismaService(configService)),
           inject: options?.inject || [ConfigService],
         },
       ],
