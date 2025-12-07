@@ -12,10 +12,15 @@ export class AuthService {
     return this.userService.createUser(registerDto);
   }
 
-  async loginUser(email: string, password: string) {
+  async validateUser(email: string, password: string): Promise<SessionUser> {
     const user = await this.userService.validateUser(email, password);
 
-    return user;
+    return {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      onboardingStatus: user.onboardingStatus,
+    };
   }
 
   async deserializeUser(payload: SerializedUser): Promise<SessionUser> {
@@ -29,6 +34,7 @@ export class AuthService {
       id: user.id,
       name: user.name,
       email: user.email,
+      onboardingStatus: user.onboardingStatus,
     };
   }
 

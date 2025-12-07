@@ -11,9 +11,10 @@ import { AuthModule } from './auth/auth.module';
       isGlobal: true,
       validate: validateEnv,
     }),
-    PrismaModule,
+    PrismaModule.forRoot(),
     RedisModule,
     AuthModule,
   ],
+  exports: [PrismaModule, RedisModule, AuthModule],
 })
 export class CoreModule {}

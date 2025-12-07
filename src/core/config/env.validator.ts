@@ -22,9 +22,7 @@ const booleanFromEnv = z
 export const envValidationSchema = z
   .object({
     // Application
-    NODE_ENV: z
-      .enum(['development', 'production', 'test'])
-      .default('development'),
+    NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
     PORT: z.coerce.number().int().min(1).max(65535).default(3000),
     // API_URL: z.url(),
     // PostgreSQL

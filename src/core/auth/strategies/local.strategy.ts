@@ -13,6 +13,6 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
   }
 
   validate(email: string, password: string) {
-    return this.authService.loginUser(email, password);
+    return this.authService.validateUser(email, password);
   }
 }

@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PassportSerializer } from '@nestjs/passport';
 import { AuthService } from '../auth.service';
+import { OnboardingStatus } from 'src/generated/prisma/enums';
 
 export interface SerializedUser {
   readonly id: string;
@@ -10,6 +11,7 @@ export interface SessionUser {
   readonly id: string;
   readonly name: string;
   readonly email: string;
+  readonly onboardingStatus: OnboardingStatus;
 }
 
 @Injectable()
@@ -24,6 +26,7 @@ export class SessionSerializer extends PassportSerializer {
         id: user.id,
         name: user.name,
         email: user.email,
+        onboardingStatus: user.onboardingStatus,
       };
       done(null, payload);
     } catch (error) {
