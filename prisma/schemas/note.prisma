@@ -1,0 +1,58 @@
+enum Visibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum Status {
+  DRAFT
+  PUBLISHED
+}
+
+model Note {
+  id         String     @id @default(uuid())
+  title      String     @db.VarChar(100)
+  content    String?    @db.Text
+  tags       String[]
+  visibility Visibility @default(PRIVATE)
+  status     Status     @default(DRAFT)
+  isDeleted  Boolean    @default(false)
+
+  workspaceId String
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id])
+  createdById String
+  createdBy   User          @relation(fields: [createdById], references: [id])
+  histories   NoteHistory[]
+  votes       Vote[]
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([workspaceId])
+  @@index([createdById])
+  @@index([createdById, workspaceId])
+  @@index([isDeleted])
+  @@index([workspaceId, isDeleted, updatedAt])
+  @@index([title])
+  @@map("notes")
+}
+
+model NoteHistory {
+  id         String     @id @default(uuid())
+  title      String     @db.VarChar(100)
+  content    String?    @db.Text
+  tags       String[]
+  visibility Visibility
+  status     Status
+
+  noteId      String
+  note        Note   @relation(fields: [noteId], references: [id])
+  updatedById String
+  updatedBy   User   @relation(fields: [updatedById], references: [id])
+
+  updatedAt DateTime @default(now())
+
+  @@index([noteId])
+  @@index([updatedById])
+  @@map("note_histories")
+}

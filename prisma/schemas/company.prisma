@@ -1,0 +1,51 @@
+enum CompanyRole {
+  ADMIN
+  MEMBER
+}
+
+model Company {
+  id          String  @id @default(uuid())
+  name        String  @db.VarChar(100)
+  description String? @db.Text
+  email       String  @unique @db.VarChar(100)
+  phone       String? @db.VarChar(20)
+  website     String? @db.VarChar(255)
+  address     String? @db.VarChar(255)
+  city        String? @db.VarChar(100)
+  state       String? @db.VarChar(100)
+  zipCode     String? @db.VarChar(20)
+  country     String? @db.VarChar(100)
+
+  isActive  Boolean @default(true)
+  isDeleted Boolean @default(false)
+
+  createdById String
+  createdBy   User                @relation(fields: [createdById], references: [id])
+  members     CompanyMembership[]
+  workspaces  Workspace[]
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([name])
+  @@index([isDeleted, deletedAt])
+  @@map("companies")
+}
+
+model CompanyMembership {
+  id        String      @id @default(uuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  companyId String
+  company   Company     @relation(fields: [companyId], references: [id])
+  role      CompanyRole
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@unique([userId, companyId])
+  @@index([role])
+  @@index([userId])
+  @@index([companyId])
+  @@map("company_memberships")
+}

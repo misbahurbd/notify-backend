@@ -1,0 +1,33 @@
+enum OnboardingStatus {
+  COMPLETED
+  IN_PROGRESS
+  NOT_STARTED
+}
+
+model User {
+  id       String  @id @default(uuid())
+  name     String  @db.VarChar(100)
+  email    String  @unique @db.VarChar(100)
+  phone    String? @db.VarChar(20)
+  password String  @db.VarChar(255)
+
+  onboardingStatus      OnboardingStatus @default(NOT_STARTED)
+  onboardingCompletedAt DateTime?
+
+  isActive  Boolean @default(true)
+  isDeleted Boolean @default(false)
+
+  membership        CompanyMembership[]
+  createdCompanies  Company[]
+  createdWorkspaces Workspace[]
+  createNotes       Note[]
+  updatedNotes      NoteHistory[]
+  votes             Vote[]
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([isDeleted, deletedAt])
+  @@map("users")
+}
