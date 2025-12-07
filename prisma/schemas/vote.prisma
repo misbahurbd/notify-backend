@@ -3,7 +3,7 @@ enum VoteType {
   DOWNVOTE
 }
 
-model Vote {
+model NoteVote {
   id     String   @id @default(uuid())
   userId String
   user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -18,5 +18,5 @@ model Vote {
   @@index([noteId])
   @@index([userId])
   @@index([noteId, type])
-  @@map("votes")
+  @@map("note_votes")
 }

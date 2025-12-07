@@ -22,7 +22,7 @@ model User {
   createdWorkspaces Workspace[]
   createNotes       Note[]
   updatedNotes      NoteHistory[]
-  votes             Vote[]
+  noteVotes         NoteVote[]
 
   deletedAt DateTime?
   createdAt DateTime  @default(now())

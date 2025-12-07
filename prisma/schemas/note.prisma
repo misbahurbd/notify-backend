@@ -22,7 +22,7 @@ model Note {
   createdById String
   createdBy   User          @relation(fields: [createdById], references: [id])
   histories   NoteHistory[]
-  votes       Vote[]
+  votes       NoteVote[]
 
   deletedAt DateTime?
   createdAt DateTime  @default(now())
