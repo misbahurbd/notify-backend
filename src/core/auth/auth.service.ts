@@ -19,7 +19,6 @@ export class AuthService {
       id: user.id,
       name: user.name,
       email: user.email,
-      onboardingStatus: user.onboardingStatus,
     };
   }
 
@@ -34,7 +33,6 @@ export class AuthService {
       id: user.id,
       name: user.name,
       email: user.email,
-      onboardingStatus: user.onboardingStatus,
     };
   }
 

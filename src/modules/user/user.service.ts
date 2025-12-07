@@ -4,6 +4,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { Argon2Util } from 'src/core/utils/argon2.util';
 import { ConfigService } from '@nestjs/config';
 import { EnvVariables } from 'src/core/config/env.validator';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
 export class UserService {
@@ -53,6 +54,14 @@ export class UserService {
       },
     });
 
+    return user;
+  }
+
+  async updateUser(userId: string, updateUserDto: UpdateUserDto) {
+    const user = await this.prisma.user.update({
+      where: { id: userId },
+      data: updateUserDto,
+    });
     return user;
   }
 

@@ -17,18 +17,12 @@ export class Argon2Util {
     };
   }
 
-  static async hashPassword(
-    password: string,
-    configService: ConfigService<EnvVariables>,
-  ): Promise<string> {
+  static async hashPassword(password: string, configService: ConfigService<EnvVariables>): Promise<string> {
     const config = this.getConfig(configService);
     return await argon2.hash(password, config);
   }
 
-  static async verifyPassword(
-    password: string,
-    hash: string,
-  ): Promise<boolean> {
+  static async verifyPassword(password: string, hash: string): Promise<boolean> {
     return await argon2.verify(hash, password);
   }
 }
